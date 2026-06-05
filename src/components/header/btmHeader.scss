@@ -1,0 +1,174 @@
+:root {
+  --main_color: #0090fe;
+  --p_color: #7b7b7b;
+  --bg_color: #f1f1f1;
+  --white_color: #fff;
+  --color_heading: #253237;
+  --border_color: #d6d6d6d5;
+}
+.btm_header {
+  background: var(--main_color);
+  .container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 50px;
+      height: 50px;
+      .open_menu {
+        display: none;
+        @media (max-width: 1100px) {
+          display: block;
+          font-size: 25px;
+          svg {
+            color: var(--white_color);
+            border: 1px solid var(--main_color);
+            height: 40px;
+            width: 40px;
+            text-align: center;
+            line-height: 40px;
+            border-radius: 3px;
+          }
+        }
+      }
+
+      .category_nav {
+        @media (max-width: 500px) {
+          display: none;
+        }
+        @media (max-width: 1100px) {
+          width: auto;
+        }
+        position: relative;
+        width: 220px;
+        height: 100%;
+
+        .category_btn {
+          background: var(--main_color);
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          padding: 0px 15px;
+          height: 100%;
+          width: 100%;
+          cursor: pointer;
+          span {
+            color: var(--white_color);
+            font-size: 15px;
+            font-weight: 600;
+          }
+          svg {
+            color: var(--white_color);
+          }
+        }
+        .category_nav_list {
+          position: absolute;
+          top: 100%;
+          width: 100%;
+          left: 0;
+          background: var(--white_color);
+          border: 1px solid var(--p_color);
+          border-top: 0;
+          display: flex;
+          flex-direction: column;
+          max-height: 400px;
+          overflow-y: auto;
+          transition: 0.3s ease-in-out;
+          z-index: 1000;
+
+          a {
+            border-bottom: 1px solid var(--border_color);
+            padding: 14px 10px;
+            font-size: 14px;
+          }
+          &.active {
+            clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+          }
+          &.disabled {
+            clip-path: polygon(0 0, 100% 0, 100% 0, 0 0);
+          }
+        }
+      }
+      .nav_links {
+        list-style: none;
+        
+        @media (min-width: 1112px) {
+          display: flex;
+          height: 100%;
+          li {
+            list-style: none;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            padding: 0 25px;
+            &.active {
+              background-color: #0168b7;
+            }
+            a {
+              color: var(--white_color);
+            }
+          }
+        }
+        @media (max-width: 1100px) {
+          .close_menu {
+            display: block;
+            position: absolute;
+            top: 30px;
+            right: 30px;
+            font-size: 30px;
+            color: var(--black_color);
+          }
+        }
+        @media (max-width: 1100px) {
+          display: none;
+          position: fixed;
+          top: 0;
+          left: 0;
+          bottom: 0;
+          background: #fff;
+          width: 400px;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          padding-top: 100px;
+          border: 1px solid #b5b5b596;
+          transition: 0.3s ease-in-out;
+          &.hidden{
+            left: -400px;
+          }
+          &.show{
+            left: 0;
+          
+          }
+          li {
+            list-style: none;
+            font-size: 18px;
+            height: auto;
+            margin-bottom: 40px;
+            &.active {
+              a {
+                color: #0090fe;
+              }
+            }
+            a {
+              color: black;
+              transition: 0.3s;
+            }
+          }
+        }
+      }
+    }
+    .sign_reges_icon {
+      display: flex;
+      gap: 20px;
+      svg {
+        fill: var(--white_color);
+        font-size: 22px;
+      }
+    }
+  }
+}
+

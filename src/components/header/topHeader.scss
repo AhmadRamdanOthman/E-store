@@ -1,0 +1,100 @@
+:root {
+  --main_color: #0090fe;
+  --p_color: #7b7b7b;
+  --bg_color: #f1f1f1;
+  --white_color: #fff;
+  --color_heading: #253237;
+  --border_color: #d6d6d6d5;
+}
+.top_header {
+  .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0;
+    position: relative;
+    .logo {
+      @media (max-width: 500px) {
+        display: none;
+      }
+      max-width: 160px;
+    }
+    .search_box {
+      display: flex;
+      max-width: 500px;
+      align-items: center;
+      background: var(--bg_color);
+      border-radius: 30px;
+      border: 1px solid var(--main_color);
+      input {
+        height: 45px;
+        max-width: 440px;
+        border: none;
+        padding: 5px 15px 5px 20px;
+        font-size: 16px;
+        border-radius: 30px 0 0 30px;
+        background: transparent;
+        outline: none;
+      }
+      button {
+        color: var(--white_color);
+        font-size: 18px;
+        background: var(--main_color);
+        height: 45px;
+        width: 60px;
+        border-radius: 0 30px 30px 0;
+        outline: none;
+        border: none;
+        cursor: pointer;
+      }
+    }
+    .header_icon {
+      display: flex;
+      gap: 20px;
+      .icon {
+        position: relative;
+        cursor: pointer;
+        svg {
+          font-size: 30px;
+        }
+        .count {
+          position: absolute;
+          top: -5px;
+          right: -10px;
+          width: 20px;
+          height: 20px;
+          border-radius: 100%;
+          background: var(--main_color);
+          color: var(--white_color);
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          font-size: 11px;
+        }
+      }
+    }
+  }
+}
+.suggestions {
+  position: absolute;
+  background: var(--white_color);
+  width: 500px;
+  list-style: none;
+  border: 1px solid var(--border_color);
+  li {
+    padding: 5px 5px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    border-bottom: 1px solid var(--border_color);
+    img {
+      width: 30px;
+    }
+    span {
+      font-size: 14px;
+    }
+  }
+}
+.hide {
+  display: none;
+}

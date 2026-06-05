@@ -1,0 +1,172 @@
+:root{
+    --main_color:#0090fe;
+    --p_color:#7b7b7b;
+    --bg_color:#f1f1f1;
+    --white_color:#fff;
+    --color_heading:#253237;
+    --border_color:#d6d6d6d5;
+    
+}
+.item_details{
+    .container{
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+@media (max-width: 992px) {
+            flex-direction: column;
+            .imgs_item {
+                width: 100%;
+                margin-bottom: 30px;
+            }
+            .details_item {
+                width: 100%;
+            }
+        }
+        .imgs_item{
+            width: 40%;
+            .big_img{
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                margin-bottom: 20px;
+                img{
+                    max-height: 450px;
+                    width: auto;
+                }  
+            }
+            .small_imgs{
+                display: flex;
+                justify-content: center;
+                cursor: pointer;
+                .img_sm{
+                  max-width: 24%;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    img{
+                    width: 100%;
+                    max-height: 150px;
+                    object-fit: cover;
+                    }
+                }
+                
+            }
+        }
+        .details_item{
+            width: 58%;
+            .name{
+                margin-bottom: 30px;
+                color:var(--main_color);
+            }
+             .stars{
+            display: flex;
+            gap: 5px;
+            margin-bottom: 10px;
+            svg{
+                fill: #f8d941;
+                font-size: 20px;
+            }
+            }  
+            .price{
+                font-size: 22px;
+                margin: 20px 0; 
+            }
+            h5{
+                font-weight: 500;
+                margin-bottom: 20px;
+                font-size: 16px;
+                span{
+                    color: var(--main_color);
+                }
+            }
+            .stock{
+                font-size: 20px;
+                margin-top: 20px;
+                color: var(--main_color);
+            }
+            .btn{
+                font-size: 16px;
+                border-radius: 2px;
+                padding: 12px 15px;
+                border: 1px solid var(--main_color);
+                transition: .3s ease-in-out;
+                &.in-cart{
+                    background-color: var(--white_color);
+                    color: var(--main_color);
+                    border-color: var(--main_color);
+                    pointer-events: none;
+                }
+            }
+            .icons{
+                display: flex;
+                gap: 10px;
+                transition: .3s;
+                margin: 20px 0;
+                span{
+                    width: 40px;
+                    height: 40px;
+                    background: var(--bg_color);
+                    display: flex;
+                    justify-content: center;
+                    align-items: center;
+                    border-radius: 100%;
+                    cursor: pointer;
+                    transition: .3s;
+                    &:hover{
+                        background: var(--main_color);
+                        color: #fff;
+                         svg{
+                                fill: #fff;
+                            }
+                        }
+                    }
+                }
+            }
+        }   
+    }
+
+.product_loading{
+ margin-top: 50px;
+    .container{
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        .imgs_item{
+            width: 40%;
+            .img_loading{
+              height: 400px;
+            }
+        }
+        .details_item{
+            width: 50%;
+            height: 100%;
+           display: flex;
+           flex-direction: column;
+           .details_loading{
+            width: 200px;
+            height: 30px;
+            margin-bottom: 30px;
+            
+           }
+        }
+    }
+}
+.skeleton{
+    background-color: #e2e5e7 ;
+    background-image:linear-gradient(
+        90deg,
+        rgba(255,255,255,0),
+        rgba(255,255,255,0.5),
+        rgba(255,255,255,0),
+
+    ) ;
+    background-repeat:no-repeat ;
+    background-size: 40px 100%;
+    background-position: left -40px top 0;
+    animation: shine 1s ease infinite;
+}
+@keyframes shine {
+    to{
+        background-position: right -40px top 0;
+    }
+}
